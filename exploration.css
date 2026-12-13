@@ -1,0 +1,21 @@
+/* v0.6: scene objects are investigations, lower buttons are story decisions. */
+#spots.scene-explore{display:block;pointer-events:none;z-index:7}
+#spots.scene-explore button.scene-point{display:flex!important;position:absolute;pointer-events:auto;align-items:center;justify-content:center;gap:0;width:48px;height:48px;min-width:48px;min-height:48px;padding:0;border:0;background:transparent;transform:translate(-50%,-50%);overflow:visible}
+#spots.scene-explore button.scene-point:hover,#spots.scene-explore button.scene-point:focus-visible{background:transparent}
+.point-ring{display:block;width:16px;height:16px;border:1px solid #d0d9bc;border-radius:50%;background:#c9d6b522;box-shadow:0 0 0 5px #c7dfbb08,0 0 22px #c4dbb95c;transition:transform .2s,background .2s}
+.point-ring:after{content:'';display:block;width:4px;height:4px;margin:5px;background:#dce8ca;border-radius:50%}
+.primary-point .point-ring{box-shadow:0 0 0 7px #d7e2c81c,0 0 28px #d7e2c878;animation:pointGlow 3s ease-in-out infinite}
+.point-name{position:absolute;top:40px;left:50%;transform:translateX(-50%);background:#071015e8;border:1px solid #71847480;color:#d9e1d0;box-shadow:0 5px 18px #0007;padding:4px 9px;font:11px/1.4 'Malgun Gothic',sans-serif;letter-spacing:.02em;white-space:nowrap;opacity:.85;transition:opacity .2s}
+.point-name i{font-size:8px;font-style:normal;margin-left:5px;color:#93a58e}
+.scene-point:hover .point-ring,.scene-point:focus-visible .point-ring{transform:scale(1.25);background:#c6d9b74d}
+.scene-point:hover .point-name,.scene-point:focus-visible .point-name{opacity:1}
+.scene-point.visited .point-ring{border-color:#9aaa96;box-shadow:0 0 8px #b5c8ac26;background:#7b977c18}
+.scene-point.visited .point-name{color:#a1b29d;border-color:#5b6f5b99}
+.scene-hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);font:10px/1.5 'Malgun Gothic',sans-serif;letter-spacing:.04em;color:#aab99d;background:#050d12ae;padding:4px 10px;white-space:nowrap;pointer-events:none}
+#choices .awaiting-investigation{color:#758778;background:#101b2080;opacity:1;border-color:#384d404d}
+#choices .awaiting-investigation:before,#choices .awaiting-investigation:after{display:none}
+.reduce-motion .primary-point .point-ring{animation:none}
+@keyframes pointGlow{50%{box-shadow:0 0 0 8px #d7e2c824,0 0 30px #d7e2c8a0}}
+@media(max-width:760px){.point-name{font-size:10px;top:39px;padding:4px 7px}.scene-hint{bottom:7px;font-size:9px;max-width:80%;white-space:normal;text-align:center}.point-name i{display:none}body.exploring #locOverlay{bottom:auto;top:13px;background:#081116a6;padding:3px 7px}}
+
+#spots.scene-explore .above-label .point-name{top:auto;bottom:40px}#spots.scene-explore .near-right .point-name{left:auto;right:-3px;transform:none}#spots.scene-explore .near-left .point-name{left:-3px;right:auto;transform:none}

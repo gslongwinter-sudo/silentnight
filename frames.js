@@ -1,0 +1,15 @@
+/* Photographic sprite cycles. Only actors move; the room is never scaled. */
+(function(root){'use strict';
+const cache=new Map();
+function load(src){if(cache.has(src))return cache.get(src);const promise=new Promise(resolve=>{const img=document.createElement('img');img.onload=()=>resolve(img);img.onerror=()=>resolve(null);img.src=src;});cache.set(src,promise);return promise;}
+function pose(mode,t,w,h,reduced=false){if(mode==='side'){const q=reduced?.5:Math.min(1,t/3.8);return {frame:Math.floor(t*15)%8,x:(-.17+q*.78)*w,y:h*.79,height:h*.36,secondX:(-.30+q*.78)*w,done:!reduced&&q>=1};}const q=reduced?.5:Math.min(1,t/4.2),z=q*q*(3-2*q);return {frame:t>4.2?0:Math.floor(t*14)%8,x:w*.57+Math.sin(t*2)*w*.006,y:h*(.61+z*.36),height:h*(.22+z*.55),done:false};}
+class Frames{
+ constructor(canvas,{src,mode='side',reduced=false}={}){this.canvas=canvas;this.ctx=canvas.getContext('2d');this.mode=mode;this.reduced=reduced;this.alive=true;this.time=0;this.last=performance.now();this.tick=this.tick.bind(this);load(src).then(img=>{if(!this.alive||!img)return;this.img=img;this.anchors=this.centers(img);this.last=performance.now();this.tick();});}
+ centers(img){const result=Array(8).fill(.5);try{const tmp=document.createElement('canvas');tmp.width=img.naturalWidth;tmp.height=img.naturalHeight;const c=tmp.getContext('2d');c.drawImage(img,0,0);const {data}=c.getImageData(0,0,tmp.width,tmp.height),cw=tmp.width/4,ch=tmp.height/2;for(let k=0;k<8;k++){let weight=0,total=0;for(let y=8;y<ch*.27;y+=2)for(let x=4;x<cw-4;x+=2){const a=data[((Math.floor(k/4)*ch+y)*tmp.width+(k%4)*cw+x)*4+3];if(a>150){weight+=x;total++;}}if(total)result[k]=weight/total/cw;}}catch{}return result;}
+ stop(){this.alive=false;}
+ actor(frame,x,y,height,opacity=1){const c=this.ctx,img=this.img,cw=img.naturalWidth/4,ch=img.naturalHeight/2,width=height*cw/ch;c.globalAlpha=opacity;c.drawImage(img,frame%4*cw,Math.floor(frame/4)*ch,cw,ch,x-width*this.anchors[frame],y-height,width,height);c.globalAlpha=1;}
+ draw(t,w,h){const c=this.ctx,p=pose(this.mode,t,w,h,this.reduced);c.clearRect(0,0,w,h);if(this.mode==='side'){c.save();c.beginPath();c.moveTo(0,h*.06);c.lineTo(w*.43,h*.15);c.lineTo(w*.38,h*.87);c.lineTo(0,h*.96);c.closePath();c.clip();this.actor(p.frame,p.x,p.y,p.height,.88);this.actor((p.frame+2)%8,p.secondX,p.y+h*.015,p.height*.97,.82);c.restore();}else this.actor(p.frame,p.x,p.y,p.height,.94);return p;}
+ tick(now=performance.now()){if(!this.alive||!this.canvas.isConnected)return;if(document.hidden){this.last=now;requestAnimationFrame(this.tick);return;}this.time+=Math.min(.05,Math.max(0,(now-this.last)/1000));this.last=now;const r=this.canvas.getBoundingClientRect(),w=Math.max(1,Math.round(r.width)),h=Math.max(1,Math.round(r.height));if(this.canvas.width!==w||this.canvas.height!==h){this.canvas.width=w;this.canvas.height=h;}const p=this.draw(this.reduced?1.8:this.time,w,h);if(!this.reduced&&!p.done)requestAnimationFrame(this.tick);}
+}
+root.SNFrames={Frames,pose};if(typeof module!=='undefined')module.exports={Frames,pose};
+})(typeof window==='undefined'?globalThis:window);

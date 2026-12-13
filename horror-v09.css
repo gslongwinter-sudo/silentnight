@@ -1,0 +1,62 @@
+/* Film plates carry anatomy and materials; remove the old geometric prop placeholders. */
+#encounter .door-slit,#encounter .encounter-person,#encounter .cup-prop,#encounter .hand-prop{display:none!important}
+#encounter .encounter-visual{background-position:center;background-size:cover;animation:none!important;transform:none!important;filter:none!important}
+#encounter.eye-revealed .encounter-visual{background-image:linear-gradient(0deg,#05090d88,transparent 30%),var(--eye-art);background-size:cover;background-position:center}
+#encounter .encounter-copy{position:relative;z-index:8;background:linear-gradient(#070e10ed,#050b0d);border-top:1px solid #273b3b}
+#encounter .encounter-copy p{max-width:650px;line-height:1.85}
+.identity-portrait{height:260px!important;background-size:200% auto!important;background-repeat:no-repeat;background-position:left center!important;border:1px solid #344641;filter:none}
+.identity-portrait[data-side=right]{background-position:right center!important}.identity-portrait .person-shape{display:none!important}
+#encounter.meeting .encounter-visual{background-size:200% auto;background-position:left center}
+.cup-mark{position:absolute;inset:0;pointer-events:none;z-index:6;display:grid;place-items:center}
+.cup-mark svg{display:block;width:100%;height:100%;overflow:visible}.cup-mark path{stroke:#44443c;stroke-width:3;stroke-linecap:round;fill:none;opacity:.78}
+#encounter.cup .encounter-visual{background-size:contain;background-repeat:no-repeat;background-color:#0d1717;min-height:0}
+.cup-photo-inset{position:absolute;right:4%;bottom:5%;width:34%;aspect-ratio:16/9;transform:rotate(3deg);border:6px solid #0b1418;box-shadow:0 8px 30px #000a;z-index:7}.cup-photo-inset>img{display:block;width:100%;height:100%;object-fit:cover}.cup-photo-inset small{position:absolute;inset:auto 0 0;background:#061015d9;color:#cfdbc9;padding:5px;font-size:10px;z-index:8}
+.photo-document{position:relative;width:100%;aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden}.photo-document .photo-detail{width:100%;height:100%;object-fit:contain;max-height:none}.photo-document .cup-mark svg{width:100%;height:100%}
+.camera-view{position:relative;isolation:isolate}.camera-view>.cup-mark{z-index:2}.camera-view>.cup-mark svg{object-fit:contain}.photo-taken{animation:none!important;box-shadow:inset 0 0 0 2px #d7decb}
+.audience-window{aspect-ratio:16/9;height:auto!important;background-size:contain!important;background-repeat:no-repeat;background-color:#030709;filter:none!important;transition:none!important}.audience-status{font-size:13px;color:#c3cdbd;line-height:1.8;text-align:center}.audience-window[data-state=crowded]{outline:1px solid #9aa69466}
+.phone-notes{background:#e1dfc8;color:#253329;padding:18px!important}.phone-notes h3{font-size:18px;color:#253329}.phone-note{font:14px/1.9 'Malgun Gothic',sans-serif;white-space:pre-line;border-bottom:1px solid #919a753b;padding-bottom:14px}.phone-note-link{color:#2e5342;background:#c8d1b5;border:1px solid #84977d;padding:12px;font-size:13px}
+.sms-replies{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.sms-reply{font-size:11px;padding:10px;color:#263e38;background:#c5d7cd;border-color:#a4bdb0}.sms-sent{background:#b7d2bb;color:#253c2d;padding:12px;border-radius:12px 12px 0 12px;font-size:12px;line-height:1.6;margin:8px 0 8px 20px}.phone-call-clue{font-size:14px;line-height:1.9;color:#d6dccf;padding:10px;text-align:center}
+.home-apps{grid-template-columns:repeat(3,minmax(0,1fr))!important}.home-apps .app-icon{min-width:0}
+@media(max-width:760px){.identity-portrait{height:210px!important}#encounter .encounter-copy{padding:18px 20px 24px}#encounter .encounter-copy p{font-size:14px}.cup-photo-inset{width:40%}#encounter.cup .encounter-visual{flex:1;min-height:190px}.cup-mark path{stroke-width:3.5}.artifact-stage .audience-window{width:100%}}
+
+.camera-view:has(>.cup-mark)>img{object-fit:contain!important}.camera-view>.cup-mark svg{width:100%;height:100%}
+.natural-motion-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+.eye-blink-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;pointer-events:none;z-index:5}.eye-revealed .eye-blink-layer{animation:naturalBlink 6.4s linear infinite}@keyframes naturalBlink{0%,40%,42%,100%{opacity:0}40.7%,41.3%{opacity:1}}
+.hand-occlusion{position:absolute;inset:0;overflow:hidden;clip-path:polygon(0 60%,100% 60%,100% 100%,0 100%);pointer-events:none;z-index:5}.hand-foreground{width:100%;height:100%;object-fit:cover;object-position:center;transform-origin:55% 63%;animation:handReach 1.8s cubic-bezier(.18,.68,.3,1) both,handBreathe 5s ease-in-out 1.8s infinite}@keyframes handReach{from{transform:translateY(-12%)}to{transform:translateY(0)}}@keyframes handBreathe{0%,100%{transform:rotate(0)}50%{transform:rotate(.35deg)}}
+.id-dept{display:block;font:12px/1.5 'Malgun Gothic',sans-serif;color:#3c5841}.programme-poster{padding-bottom:25px}.poster-date{text-align:center;font:14px/2 'Batang',serif;letter-spacing:.08em}.poster-programme{font:20px/2.5 'Batang',serif;text-align:center;white-space:pre-line;border-block:1px solid #6e765d70;padding:10px 0;margin:18px 0}.programme-poster .red-stamp{right:22px;top:110px;bottom:auto}.poster-places{border-top:2px solid #5f6b55;margin-top:25px;padding-top:10px;font:13px/1.8 'Malgun Gothic',sans-serif}.poster-places h3{font-size:13px;letter-spacing:.1em}.poster-places p{margin:7px 0}.artifact-status{font-size:13px;color:#b7c4aa;line-height:1.8;text-align:center}.score-staff{margin:28px 0}.score-staff svg{width:100%;height:auto}.score-note{font-size:12px;color:#667151}
+.music-instrument{position:relative;width:min(520px,100%);padding:0;background:#15201f;border:5px solid #1b2526;border-radius:3px;box-shadow:0 12px 30px #0008}.live-piano{display:flex;position:relative;height:110px;gap:1px}.piano-key{flex:1;min-width:0;min-height:70px;background:linear-gradient(#aeb4a8,#e8e8d5 70%,#f4f0dc);color:#4a554a;border:1px solid #4e5e53;border-bottom:5px solid #959b85;border-radius:0 0 3px 3px;padding:0!important;display:flex;align-items:flex-end;justify-content:center;touch-action:manipulation;transition:background .06s,transform .06s}.piano-key span{font:11px 'Malgun Gothic',sans-serif;padding:8px 0}.piano-key.pressed,.piano-key:active{transform:translateY(3px);background:linear-gradient(#9faf9d,#c3d8b5);border-bottom-width:2px;box-shadow:inset 0 3px 12px #152f2733}.piano-key:focus-visible{outline:2px solid #caac72;outline-offset:-4px}.piano-blacks{position:absolute;inset:0 0 auto;height:65px;pointer-events:none}.piano-blacks i{position:absolute;top:0;width:8%;height:100%;transform:translateX(-50%);background:linear-gradient(90deg,#080e10,#26332e 65%,#080d10);border:1px solid #020707;border-bottom:4px solid #070b0d;border-radius:0 0 3px 3px;box-shadow:2px 4px 4px #0008}.phrase-listen{display:block;min-height:44px;width:100%;font-size:12px;color:#c8d2bc;background:#142924;border:0;border-top:4px solid #1c2927;padding:12px}
+#performanceKeys{display:block!important;left:3%;bottom:5px;width:94%;height:80px;opacity:1;perspective:none;transform:none;border:0;background:none;box-shadow:none;z-index:9}#performanceKeys .music-instrument{width:100%;border-width:3px;height:78px}#performanceKeys .live-piano{height:72px}#performanceKeys .piano-key{min-height:64px}#performanceKeys .piano-blacks{height:44px}#performanceKeys .piano-blacks i{position:absolute;display:block;flex:none;background:linear-gradient(90deg,#080e10,#26332e 65%,#080d10);border:1px solid #020707;border-bottom:4px solid #070b0d;border-radius:0 0 3px 3px}
+@media(max-width:760px){.live-piano{height:95px}.piano-blacks{height:56px}.poster-programme{font-size:18px}.id-dept{font-size:11px}}
+body.reduce-motion .hand-foreground,body.reduce-motion .eye-blink-layer{animation:none!important;transform:none!important}body.reduce-motion .eye-blink-layer{opacity:0!important}@media(prefers-reduced-motion:reduce){.hand-foreground,.eye-blink-layer{animation:none!important;transform:none!important}.eye-blink-layer{opacity:0!important}}
+
+#stage.natural-actors #sceneArt{animation:none!important;transform:none!important}
+
+/* v10: no photographic jogger loop; skinned actor is lit in scene space. */
+.mirror-flow-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+.natural-motion-canvas{filter:blur(.25px);mix-blend-mode:normal}
+.escape-view{box-shadow:inset 0 0 100px #000;animation:escapeBreath 1s ease-in-out infinite!important}
+@keyframes escapeBreath{50%{filter:brightness(.72)}}
+.reduce-motion .escape-view{animation:none!important}
+#choices{gap:8px}#choices>button{border-color:#344842}
+
+#encounter.mirror .encounter-visual{background-position:75% center}
+
+/* The unlit doorway retains the photographic corridor rather than the early blockout. */
+#stage.unlit-corridor #sceneArt{filter:brightness(.16) saturate(.55)}
+
+/* v11: persistent spatial context and an actual companion interaction surface. */
+#routeRibbon{display:flex;align-items:center;gap:10px;margin:0 0 12px;color:#a9bdb0;font:12px/1.6 sans-serif;flex-wrap:wrap}#routeRibbon b{font-weight:400;color:#d1ddcd}#routeRibbon span{opacity:.75}.route-map{margin-left:auto;padding:6px 12px;font-size:12px}
+.companion-dock{position:absolute;right:20px;bottom:18px;z-index:10;background:#0b191cdd;border:1px solid #768e7c;padding:10px 16px;font-size:13px;letter-spacing:.05em;backdrop-filter:blur(10px)}.companion-dock:before{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;background:#b4cba8;margin-right:9px}.companion-portrait{height:170px!important;background-position:left 14%!important}.companion-reply{white-space:pre-line;line-height:1.95;padding:18px;border-left:2px solid #8ca78e;background:#101d20}.companion-reply+.panel-button{margin-top:15px}
+@media(max-width:760px){#routeRibbon{margin-bottom:8px;font-size:11px}#routeRibbon span{flex-basis:100%;order:3}.companion-dock{right:14px;bottom:14px;padding:9px 12px;font-size:12px}.companion-portrait{height:130px!important}}
+
+/* The breadcrumb belongs inside the fixed reading layout, never in an implicit row below navigation. */
+body:not(.at-title):not(.ending) #play{grid-template-rows:16px 18px minmax(0,1fr) auto 44px;gap:7px}
+body:not(.at-title):not(.ending) #routeRibbon{grid-row:1;grid-column:1;min-width:0;height:16px;margin:0;flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
+#routeRibbon b{flex-shrink:0}#routeRibbon span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+body:not(.at-title):not(.ending) #chapter{grid-row:2}body:not(.at-title):not(.ending) #story{grid-row:3}body:not(.at-title):not(.ending) #choices{grid-row:4}body:not(.at-title):not(.ending) nav{grid-row:5}body:not(.at-title):not(.ending) #pageControls{top:37px}
+@media(max-width:760px){body:not(.at-title):not(.ending) #play{grid-template-rows:14px 16px minmax(0,1fr) auto 42px;gap:6px}#routeRibbon span{flex-basis:auto;order:0}body:not(.at-title):not(.ending) #pageControls{top:34px}}
+
+/* v12: all character speech shares the same action area. Film plates keep room geometry fixed. */
+#companionDock,.companion-dock{display:none!important}.presence-dark{position:absolute;inset:0;z-index:7;background:#010405;opacity:0;pointer-events:none}.natural-motion-canvas{filter:none;mix-blend-mode:normal}#encounter.chase .encounter-visual{background-position:60% center}
+
+@media(min-width:761px){body:not(.at-title):not(.ending) #choices:has(>button:nth-of-type(4)){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}#choices:has(>button:nth-of-type(4))>button{width:100%;height:100%}}

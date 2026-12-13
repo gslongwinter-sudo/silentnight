@@ -1,0 +1,119 @@
+/* A fictional 2016 handset: physical home key, 16:9 display, no modern notch. */
+dialog.phone-mode{width:min(410px,96vw);max-width:96vw;max-height:96dvh;overflow:visible;padding:13px 28px 8px;border:0;background:transparent;box-shadow:none;color:#e7eeea}
+dialog.phone-mode::backdrop{background:#020508d9;backdrop-filter:blur(10px)}
+dialog.phone-mode #panel{padding:0}
+dialog.phone-mode #close{position:absolute;float:none;right:0;top:0;width:40px;height:40px;min-width:40px;min-height:40px;z-index:15;border-radius:50%;font-size:0;background:#172329;border:1px solid #6a7c70;box-shadow:0 5px 25px #0009}
+dialog.phone-mode #close:after{content:'×';font:24px/1 Arial;color:#cbd5c9}
+.handset{position:relative;isolation:isolate;display:grid;grid-template-rows:35px minmax(0,1fr) 44px;width:min(340px,calc(82dvh * .49),calc(100vw - 64px));height:min(694px,82dvh);margin:0 auto;background:linear-gradient(110deg,#232c31,#070b0f 12%,#11181d 55%,#070b0f 90%,#354047);border:2px solid #657078;border-radius:30px;padding:0 7px;box-shadow:inset 0 0 0 2px #0a0e12,inset 2px 0 2px #9aa5a755,inset -2px 0 2px #c7d0cf44,0 22px 70px #000b;font-family:'Segoe UI','Apple SD Gothic Neo','Malgun Gothic',sans-serif}
+.handset:before{content:'';position:absolute;left:-4px;top:105px;width:3px;height:48px;background:linear-gradient(#737d81,#2c363c);border-radius:3px 0 0 3px}
+.handset:after{content:'';position:absolute;right:-4px;top:133px;width:3px;height:32px;background:linear-gradient(#737d81,#2c363c);border-radius:0 3px 3px 0}
+.hardware-top{display:flex;align-items:center;justify-content:center;gap:18px;position:relative}
+.lens{width:6px;height:6px;background:radial-gradient(circle at 35% 35%,#344451,#060b10 60%);border:1px solid #465159;border-radius:50%}
+.speaker{width:45px;height:4px;border-radius:5px;background:repeating-linear-gradient(90deg,#4f5a60 0 1px,#10161a 1px 3px);box-shadow:inset 0 1px 2px #000;border:1px solid #344047}
+.sensor{width:3px;height:3px;border-radius:50%;background:#27343b;margin-left:1px}
+.handset-screen{position:relative;min-height:0;overflow:hidden;display:flex;flex-direction:column;background:#dfe9e9;border:1px solid #03070a;border-radius:2px;color:#29383b}
+.handset-screen:before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;box-shadow:inset 0 0 14px #0c191728}
+.mobile-status{height:22px;flex:0 0 22px;display:flex;align-items:center;justify-content:space-between;background:#233d45;color:#e6eeec;font:9px/1 'Segoe UI',sans-serif;padding:0 9px;gap:5px;z-index:2}
+.mobile-time{position:absolute;left:50%;transform:translateX(-50%)}
+.status-symbols{display:flex;align-items:center;gap:3px}
+.status-symbols b{font-weight:400;font-size:8px}
+.status-symbols svg{width:12px;height:12px}
+.handset svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.hardware-bottom{display:flex;justify-content:center;align-items:center;gap:33px}
+.handset .hardware-key{display:grid;place-items:center;background:none;border:0;width:37px;height:37px;min-height:37px;min-width:37px;padding:7px;color:#72858d}
+.hardware-key svg{width:17px;height:17px}
+.handset .physical-home{width:52px;height:20px;min-height:20px;padding:0;border:1px solid #637078;border-radius:12px;background:linear-gradient(#141e24,#090d12);box-shadow:inset 0 0 0 1px #03070b,0 1px 0 #8c969b22}
+.handset .physical-home:active{background:#233039;transform:translateY(1px)}
+.phone-app{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;overflow:hidden;background:#edf2ef;font-size:13px;line-height:1.5}
+.phone-mode .handset .phone-app-header{position:relative;display:flex;align-items:center;justify-content:flex-start;flex:0 0 47px;min-height:47px;height:47px;padding:0 7px;gap:4px;background:#f8faf7;color:#243b43;border:0;border-bottom:1px solid #becdca77;z-index:3}
+.phone-mode .handset .phone-app-header h3{font:500 16px/1.2 'Segoe UI','Malgun Gothic',sans-serif;margin:0;padding:0;color:#20363e;text-align:left;flex:1;letter-spacing:0}
+.handset .phone-back,.handset .phone-header-call{display:grid;place-items:center;border:0;min-width:38px;width:38px;min-height:42px;height:42px;padding:8px;background:none;color:#58737a}
+.phone-back svg,.phone-header-call svg{width:21px;height:21px}
+.phone-app-content{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.view-lock,.view-home{background-image:linear-gradient(180deg,#06121c4d,#0a202961 40%,#050f1ed9),var(--phone-wallpaper);background-size:cover;background-position:center;color:#f0f4ef}
+.handset-screen[data-view=lock] .mobile-status,.handset-screen[data-view=home] .mobile-status{background:#132935;color:#dce6e2}
+.lock-clock{font:200 clamp(45px,8dvh,68px)/1 'Segoe UI',Arial,sans-serif;text-align:center;letter-spacing:-3px;padding:41px 0 8px;text-shadow:0 2px 20px #0005}
+.lock-date{text-align:center;font-size:11px;font-weight:400;letter-spacing:.02em;color:#d2ddda}
+.lock-notifications{padding:25px 13px 0}
+.handset .lock-notification{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:11px 10px;border:1px solid #d9e4e03b;background:#edf3eced;color:#263d43;border-radius:3px;box-shadow:0 8px 25px #0003}
+.notification-icon{width:28px;height:28px;display:grid;place-items:center;color:#5b7d74}
+.notification-icon svg{width:24px;height:24px}
+.lock-notification>span:nth-child(2){display:flex;flex:1;flex-direction:column;gap:1px}
+.lock-notification small{color:#70857f;font-size:8px}
+.lock-notification strong{font-size:12px;font-weight:600}
+.lock-notification p{font-size:11px!important;line-height:1.4!important;margin:0;color:#536962}
+.lock-notification>i{font:10px 'Segoe UI',sans-serif;font-style:normal;color:#587872}
+.phone-mode .handset .lock-empty{font-size:10px;text-align:center;color:#b8ccc7;margin:8px 0}
+.lock-foot{position:absolute;left:0;right:0;bottom:56px;text-align:center;color:#9db3b1;font-size:8px;letter-spacing:.04em}
+.handset .unlock-screen{position:absolute;left:17%;right:17%;bottom:14px;height:38px;min-height:38px;border:0;background:#cadad215;border-top:1px solid #d0e6da5c;border-radius:0;color:#dde9e2;font:11px 'Malgun Gothic',sans-serif;padding:8px;text-align:center;letter-spacing:.12em}
+.home-clock{font:200 40px/1.1 'Segoe UI',sans-serif;letter-spacing:-1px;padding:30px 23px 0}
+.home-clock small{display:block;font-size:9px;line-height:2.2;letter-spacing:.02em;color:#c4d2cf;margin-top:3px}
+.home-apps{display:grid;grid-template-columns:1fr 1fr;gap:21px 23px;padding:0 36px;position:absolute;left:0;right:0;bottom:47px}
+.handset .app-icon{background:none;border:0;padding:0;min-height:66px;color:#f0f5ed;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.app-icon>span{position:relative;display:grid;place-items:center;width:49px;height:49px;border-radius:12px;background:linear-gradient(140deg,#b7cbb4,#5c8673);border:1px solid #d4e1d04d;box-shadow:inset 0 1px 0 #eef4dd55,0 5px 12px #0003}
+.app-icon svg{width:26px;height:26px;stroke-width:1.5}
+.app-icon small{font-size:10px;color:#d7e6e1}
+.app-call>span,.app-contacts>span{background:linear-gradient(140deg,#7fadb0,#3b6578)}
+.app-gallery>span{background:linear-gradient(140deg,#b8a689,#7e6653)}
+.app-torch>span{background:linear-gradient(140deg,#929ca2,#4b626d)}
+.app-icon[aria-pressed=true]>span{box-shadow:0 0 18px #d6e0b975,inset 0 1px 0 #eef4dd55;background:linear-gradient(140deg,#cfcca3,#8e9868)}
+.app-badge{position:absolute;right:-4px;top:-5px;background:#a76053;border:1px solid #d3a797;color:#fff;font:10px/16px 'Segoe UI',sans-serif;width:18px;height:18px;border-radius:50%;font-style:normal}
+.phone-home-note{position:absolute;bottom:17px;left:0;right:0;text-align:center;font-size:8px;letter-spacing:.16em;color:#8fa9aa}
+.handset .message-row,.handset .contact-row{display:flex;align-items:center;gap:11px;width:100%;padding:17px 13px;background:#f8faf7;border:0;border-bottom:1px solid #d7e1dc;text-align:left;color:#263c42;border-radius:0;min-height:73px}
+.contact-avatar{display:grid;place-items:center;width:37px;height:37px;flex:0 0 37px;border-radius:50%;background:#b0c4be;color:#f3f7ee}
+.contact-avatar svg{width:27px;height:27px;stroke-width:1.2}
+.thread-summary{display:flex;flex:1;flex-direction:column;gap:3px}
+.thread-summary strong,.contact-row strong{font-size:13px;font-weight:600}
+.thread-summary>span{font-size:11px;color:#7b8e88}
+.thread-time{display:flex;flex-direction:column;gap:8px;align-items:flex-end;color:#8b9c94;font-size:9px}
+.thread-time i{font-style:normal;font-size:9px;background:#72988a;color:#f8fcf5;border-radius:8px;padding:0 5px}
+.phone-empty-state{display:flex;flex-direction:column;align-items:center;gap:10px;color:#93a69f;margin-top:70px;text-align:center;padding:0 13px}
+.phone-empty-state svg{width:33px;height:33px;stroke-width:1}
+.phone-empty-state p{font-size:11px!important;color:#849a91;line-height:1.7!important;margin:0}
+.conversation{background:#e4eeeb;padding:12px 9px 18px}
+.sms-date{font-size:8px;color:#8da198;text-align:center;margin:5px 0 20px;letter-spacing:.03em}
+.sms-row{display:flex;align-items:flex-end;gap:6px;margin:0 0 9px}
+.sms-avatar{display:grid;place-items:center;width:25px;height:25px;flex:0 0 25px;background:#a7c0b4;border-radius:50%;color:#f5f8ef;align-self:flex-start}
+.sms-avatar svg{width:19px;height:19px;stroke-width:1.2}
+.sms-avatar.empty{background:none;visibility:hidden}
+.sms-bubble{position:relative;background:#fffef8;color:#263e3d;padding:9px 11px;border:1px solid #d3dfd6;border-radius:3px 11px 11px 11px;font-size:12px;line-height:1.65;box-shadow:0 1px 2px #3b51470b;max-width:80%;word-break:keep-all;overflow-wrap:anywhere}
+.sms-row small{font-size:7px;color:#9aafa4;white-space:nowrap;margin-bottom:3px}
+.sms-composer{padding:11px 10px;background:#f5f8f1;border-top:1px solid #cddad1;display:flex;align-items:center;justify-content:space-between;gap:6px;color:#a0afa5;font-size:9px;min-height:43px;flex-shrink:0}
+.sms-composer i{font-size:7px;font-style:normal;white-space:nowrap}
+.contacts-label{display:block;font-size:9px;letter-spacing:.05em;color:#6a8b7e;background:#dce8e2;padding:8px 13px}
+.contact-row>span:nth-child(2){display:flex;flex:1;flex-direction:column;gap:3px}
+.contact-row small{font-size:10px;color:#8b9e94}
+.contact-row>i svg{width:18px;height:18px;color:#688d7c}
+.view-calling,.view-call-ended{background:radial-gradient(ellipse at 50% 35%,#33545c,#142e3d);color:#edf3ec;align-items:center}
+.call-state{font-size:10px;color:#9fb7bc;margin-top:30px;letter-spacing:.04em}
+.call-name{font-size:26px;font-weight:300;margin-top:8px;letter-spacing:.04em}
+.call-avatar{display:grid;place-items:center;width:95px;height:95px;border-radius:50%;border:1px solid #8da9ac55;background:#8aaba714;margin:34px 0 10px;color:#a9c2be}
+.call-avatar svg{width:64px;height:64px;stroke-width:.9}
+.phone-mode .call-subtitle{font-size:10px!important;color:#94aeaf;line-height:1.5!important;margin:10px 0}
+.handset .end-call{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);display:grid;place-items:center;width:55px;height:55px;min-height:55px;border:1px solid #c17b6a;background:linear-gradient(#b97462,#935245);border-radius:50%;box-shadow:0 5px 15px #0004;color:#fff2df}
+.end-call svg{width:25px;height:25px;transform:rotate(135deg)}
+.handset .return-contacts{position:absolute;bottom:29px;left:15%;right:15%;background:#7faba525;color:#dcebe1;border:1px solid #b1cebd55;padding:11px;font-size:10px}
+.gallery-content{background:#f2f5ef;padding:10px}
+.album-title{font-size:11px;font-weight:600;color:#586d62;padding:5px 2px 12px}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+.handset .gallery-tile{position:relative;aspect-ratio:1;min-width:0;min-height:0;padding:0;background:#142126;border:0;border-radius:1px;overflow:hidden}
+.gallery-tile img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.55)}
+.gallery-tile span{position:absolute;bottom:0;right:0;background:#0a1518aa;font-size:7px;padding:2px 4px;color:#b7c6bb}
+.view-photo{background:#0a141b;color:#d0ddd2}
+.photo-detail{display:block;width:100%;height:auto;min-height:0;max-height:66%;object-fit:contain;margin:auto}
+.photo-meta{font:9px/1.7 'Segoe UI',sans-serif;text-align:center;padding:15px 10px;color:#b4c6bc}
+.phone-mode .photo-anomaly{font-size:10px!important;text-align:center;color:#8b9e98;margin:0 0 20px}
+.camera-view{background:#071016;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.camera-view img{width:100%;height:100%;object-fit:cover}
+.camera-bracket{position:absolute;left:34%;top:34%;width:32%;height:27%;border:1px solid #d3e2b3a6}
+.camera-view>small{position:absolute;bottom:8px;left:0;right:0;text-align:center;color:#dae8d4;background:#1022229c;font-size:8px;padding:3px}
+.camera-controls{background:#0d1b24;padding:14px 5px 8px;text-align:center;min-height:83px;flex-shrink:0}
+.handset .shutter{display:block;margin:auto;border-radius:50%;width:45px;height:45px;min-height:45px;border:3px solid #d7e0cf;outline:1px solid #8fa897;outline-offset:3px;background:#e7ecdd;box-shadow:inset 0 0 0 2px #607e70;padding:0;font-size:0}
+.camera-controls>small{display:block;min-height:13px;margin-top:9px;color:#b3c8b7;font-size:8px}
+.photo-taken .camera-bracket{border-color:#a5d49a}
+.phone-mode button:focus-visible{outline:2px solid #cfb77d;outline-offset:2px}
+.phone-mode button:disabled{opacity:.5}
+@media(max-width:760px){dialog.phone-mode{padding:13px 15px 8px;width:96vw}.handset{width:min(340px,calc(83dvh * .49),calc(100vw - 50px));height:min(694px,83dvh)}dialog.phone-mode #close{right:0;top:0}.lock-clock{padding-top:35px}.home-apps{padding-left:28px;padding-right:28px;gap:18px 24px}.phone-mode .handset .phone-app-header h3{font-size:15px}.sms-bubble{font-size:12px}.lock-notifications{padding-left:10px;padding-right:10px}}
+@media(max-height:620px){.handset{grid-template-rows:28px minmax(0,1fr) 36px;border-radius:24px;padding:0 5px}.hardware-bottom{gap:20px}.hardware-key{width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important}.lock-clock{padding-top:20px;font-size:42px}.lock-notifications{padding-top:15px}.home-clock{padding:17px 18px 0;font-size:31px}.home-apps{bottom:32px;gap:11px 20px}.app-icon>span{width:40px;height:40px;border-radius:10px}.app-icon svg{width:23px;height:23px}.handset .app-icon{min-height:53px}.home-clock small{font-size:8px}.phone-home-note{bottom:8px}.call-avatar{width:65px;height:65px;margin-top:18px}.call-avatar svg{width:44px;height:44px}.call-state{margin-top:20px}.call-name{font-size:23px}.handset .end-call{bottom:20px;width:46px;height:46px;min-height:46px}.sms-row{gap:4px}.sms-avatar{width:20px;height:20px;flex-basis:20px}.sms-bubble{padding:7px 9px;font-size:11px}.sms-row small{display:none}.phone-mode .handset .phone-app-header{height:39px;min-height:39px;flex-basis:39px}}
+
+.handset .physical-home{position:relative;width:64px;height:44px;min-height:44px;border:0;background:none;box-shadow:none;font-size:0}.handset .physical-home:before{content:'';position:absolute;width:50px;height:17px;left:6px;top:12px;border:1px solid #637078;border-radius:12px;background:linear-gradient(#141e24,#090d12);box-shadow:inset 0 0 0 1px #03070b,0 1px 0 #8c969b22}.handset .physical-home:active{background:none;transform:none}.handset .physical-home:active:before{background:#29343c}.handset .hardware-key{width:44px;height:44px;min-width:44px;min-height:44px}.hardware-bottom{gap:24px}@media(max-height:620px){.handset{grid-template-rows:28px minmax(0,1fr) 44px}.handset .hardware-key{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}}
